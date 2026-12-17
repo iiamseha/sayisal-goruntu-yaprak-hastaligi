@@ -1,0 +1,101 @@
+﻿sinif;dosya;saglikli;hastalik_orani;leke
+Apple___Apple_scab;ef359032-085f-44ba-a63d-493a1724eca4___FREC_Scab 3202.JPG;0;4.46;11
+Apple___Black_rot;9c58d931-8414-452e-b9cb-f911b8890236___JR_FrgE.S 2778.JPG;0;3.86;6
+Apple___Cedar_apple_rust;90a124ff-56a1-46be-bac4-0bd424599cbc___FREC_C.Rust 4300.JPG;0;7.67;18
+Apple___healthy;0a02e8cb-b715-497f-a16a-c28b3409f927___RS_HL 7432.JPG;1;0.76;3
+Blueberry___healthy;341075e4-ad54-4723-82af-1839e25dadbb___RS_HL 4957.JPG;1;6.73;22
+Cherry_(including_sour)___healthy;0a273dc4-db45-4936-aee3-59919e1df44f___JR_HL 9805.JPG;1;0.07;1
+Cherry_(including_sour)___Powdery_mildew;a00c665f-2c4b-42b1-9e36-a77a129c79da___FREC_Pwd.M 0301.JPG;0;0.54;4
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot;a9bc0746-7cb8-4cf7-8998-27afed5648d8___RS_GLSp 7322.JPG;0;16.32;23
+Corn_(maize)___healthy;3fdcf34b-cddd-4428-912b-251f982ec0da___R.S_HL 5542 copy 2.jpg;1;0.1;1
+Corn_(maize)___Northern_Leaf_Blight;8d420db3-e5d3-4537-a3f9-d57263843f21___RS_NLB 4073.JPG;0;4.21;4
+Grape___Black_rot;fb8d7c2b-beea-4216-9f06-1e4fd081a2a2___FAM_B.Rot 3621.JPG;0;2.71;5
+Grape___Esca_(Black_Measles);d0a76afe-5785-45f1-a789-c1de64d343c1___FAM_B.Msls 3832.JPG;0;20.28;20
+Grape___healthy;4e284d07-22f2-460c-b43e-53469538a8cb___Mt.N.V_HL 6146.JPG;1;0.53;3
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot);3bfbaac1-a8b5-447e-9845-5675b0d17ebf___FAM_L.Blight 4838.JPG;0;21.36;33
+Orange___Haunglongbing_(Citrus_greening);98a39da7-62d7-429e-90e9-b74aa0ea25de___UF.Citrus_HLB_Lab 0541.JPG;0;1.34;1
+Peach___Bacterial_spot;c4cf1b6a-7d05-4064-86ec-6224afb6d936___Rut._Bact.S 0914.JPG;0;3.03;13
+Peach___healthy;efa00530-b592-46d4-827a-1eb1a7498608___Rutg._HL 3619.JPG;1;0.0;0
+Pepper,_bell___Bacterial_spot;33952a4a-ef41-4eff-9a2a-35bbea1b6686___JR_B.Spot 3200.JPG;0;7.67;15
+Pepper,_bell___healthy;088fa58f-14a5-476b-b0d6-e2a2d8a1dd2a___JR_HL 7643.JPG;1;0.32;2
+Potato___Early_blight;0bbb8bce-2020-416b-8bd6-c160c2db9921___RS_Early.B 8386.JPG;0;4.36;28
+Potato___healthy;bde33d08-678c-4f84-b80e-fcb986a9a446___RS_HL 5415.JPG;1;2.59;11
+Potato___Late_blight;326919e6-16b9-442b-ada3-e4c37b3ab8ef___RS_LB 3187.JPG;0;7.21;5
+Raspberry___healthy;20f4809a-295a-4671-ae22-1bf60ec9fc80___Mary_HL 6299.JPG;1;0.04;1
+Soybean___healthy;eecb7063-9c34-4d27-a178-743d03edc6de___RS_HL 3554.JPG;1;0.0;0
+Squash___Powdery_mildew;111fbfec-bb33-4265-b406-b5aaedf1f6d6___MD_Powd.M 9909.JPG;0;0.0;0
+Strawberry___healthy;5e5147e3-ba21-4afa-a32b-bb3453c72944___RS_HL 4450.JPG;1;0.21;3
+Strawberry___Leaf_scorch;bfbc366b-d28e-48d6-9f82-d57535e17889___RS_L.Scorch 9993.JPG;0;15.58;30
+Tomato___Bacterial_spot;8afd7ba7-45ef-4d35-ac46-4e5e0b83301f___GCREC_Bact.Sp 3711.JPG;0;13.88;4
+Tomato___Early_blight;dbbc206a-90ab-4b29-abe0-5613028278be___RS_Erly.B 8409.JPG;0;19.33;4
+Tomato___healthy;ff354b62-5981-43d1-8cfe-ac58bc20ca20___GH_HL Leaf 221.JPG;1;0.59;4
+Tomato___Late_blight;507ffea4-183f-48c4-af97-d1201c99da5f___GHLB2 Leaf 8895.JPG;0;16.16;10
+Tomato___Leaf_Mold;f0e71c5c-4a0b-4b97-88db-19438a52d9b1___Crnl_L.Mold 8751.JPG;0;7.72;17
+Tomato___Septoria_leaf_spot;7766c624-4ac3-4983-a668-5a0cc63b41b2___Matt.S_CG 0670.JPG;0;6.7;31
+Tomato___Spider_mites Two-spotted_spider_mite;317f11f9-657f-43f7-943e-efb03cc62b40___Com.G_SpM_FL 1608.JPG;0;0.06;1
+Tomato___Target_Spot;1fb2795b-4c60-405e-873b-e3dd3fe6563e___Com.G_TgS_FL 0043.JPG;0;2.31;3
+Tomato___Tomato_mosaic_virus;d38e784f-9bbb-4c1f-84d1-3464ff0dbc16___PSU_CG 2103.JPG;0;5.06;10
+Tomato___Tomato_Yellow_Leaf_Curl_Virus;d0631a5a-5206-4544-96eb-eddcf6d9be5a___UF.GRC_YLCV_Lab 01490.JPG;0;2.78;9
+Apple___Apple_scab;b1efda88-84a3-4d96-b3bf-48d7e12155e9___FREC_Scab 3009.JPG;0;1.63;12
+Apple___Black_rot;6cc6804c-7b02-42a5-86ae-92add86eb89d___JR_FrgE.S 2825.JPG;0;8.83;28
+Apple___Cedar_apple_rust;85c546e8-0e5c-4d84-9ec8-3ebb53942b98___FREC_C.Rust 9847.JPG;0;6.28;19
+Apple___healthy;d57f5f33-d8e9-4c40-80ad-c2875743f781___RS_HL 5726.JPG;1;0.0;0
+Blueberry___healthy;0af69fdc-fc5f-44ac-bb75-0939611516f6___RS_HL 0323.JPG;1;10.29;34
+Cherry_(including_sour)___healthy;45be9375-1fe5-4a36-9e7e-9accc0f3b275___JR_HL 9473.JPG;1;0.11;2
+Cherry_(including_sour)___Powdery_mildew;edf764dc-8951-4a95-80f7-4827693db0db___FREC_Pwd.M 0593.JPG;0;3.59;8
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot;a312677c-a2d5-4aa0-bb76-0f1af43fb747___RS_GLSp 4395.JPG;0;17.57;55
+Corn_(maize)___healthy;a6af632c-f017-40b4-a16a-182269a5a0d7___R.S_HL 0652 copy.jpg;1;4.96;81
+Corn_(maize)___Northern_Leaf_Blight;8bd5dce4-b65c-456f-95b1-a86ff17f4f94___RS_NLB 3894.JPG;0;20.54;12
+Grape___Black_rot;8abe0983-7452-4612-9705-d9ea34c19c08___FAM_B.Rot 0762.JPG;0;5.63;14
+Grape___Esca_(Black_Measles);bebffac8-f730-4ac8-9b74-0f9c84dd6cdb___FAM_B.Msls 4006.JPG;0;11.35;28
+Grape___healthy;27359eed-7a85-47ff-b9e8-923a8db20169___Mt.N.V_HL 6083.JPG;1;0.61;1
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot);2b3130c1-4245-4b5e-95ed-4d9b652cc86d___FAM_L.Blight 1727.JPG;0;5.57;23
+Orange___Haunglongbing_(Citrus_greening);f484ff27-c9f0-43b2-900a-222ca728994c___UF.Citrus_HLB_Lab 9734.JPG;0;1.89;5
+Peach___Bacterial_spot;e7339a04-313e-4aca-9850-a7c9f48129f4___Rut._Bact.S 3341.JPG;0;5.23;8
+Peach___healthy;40dc8e8c-0ff3-4ca2-af54-bae5563f4b7b___Rutg._HL 2454.JPG;1;0.13;1
+Pepper,_bell___Bacterial_spot;a1e9e014-6dba-4e27-9990-bff1cb95c5d5___JR_B.Spot 9026.JPG;0;10.99;10
+Pepper,_bell___healthy;447aa7fa-b251-4687-a25d-bf314eaf3f7e___JR_HL 8063.JPG;1;0.0;0
+Potato___Early_blight;e3007682-ad4b-4a62-b64d-ebb0c4537077___RS_Early.B 7772.JPG;0;21.73;38
+Potato___healthy;882798ca-67c3-45a3-86cf-4aed69388145___RS_HL 1750.JPG;1;3.35;22
+Potato___Late_blight;1b8f80ae-38a2-4d08-ae92-f80ff4459a73___RS_LB 2554.JPG;0;16.92;7
+Raspberry___healthy;fa3964a3-4eb8-49c8-b62c-b57e3d121996___Mary_HL 9162.JPG;1;0.0;0
+Soybean___healthy;62a612f5-71c9-48f9-894e-0fbe3c2cd2a0___RS_HL 5205.JPG;1;0.21;3
+Squash___Powdery_mildew;a63b7b04-5565-4f6e-bb60-20252206a581___UMD_Powd.M 0285.JPG;0;4.16;10
+Strawberry___healthy;4abe583a-841b-4173-98d5-548dcbc16275___RS_HL 2129.JPG;1;0.28;3
+Strawberry___Leaf_scorch;ad08e822-1ff0-48e9-9ff3-cc8d0b53fc70___RS_L.Scorch 1288.JPG;0;18.14;55
+Tomato___Bacterial_spot;6c9e726b-8574-4f84-81c3-271e093f8bf2___GCREC_Bact.Sp 3350.JPG;0;30.31;12
+Tomato___Early_blight;0378db62-5231-4eff-815d-c0deb0043e80___RS_Erly.B 7464.JPG;0;18.24;8
+Tomato___healthy;e2bd556e-fe0f-4a97-819c-83dbc4a61ac5___GH_HL Leaf 429.JPG;1;0.05;1
+Tomato___Late_blight;1f38b254-2338-4e4a-b772-2a8e60ca8bc0___GHLB2 Leaf 121.3.JPG;0;21.44;13
+Tomato___Leaf_Mold;8faa0c7e-33cd-43cd-8e71-bd9d19ba8e9f___Crnl_L.Mold 6763.JPG;0;1.46;6
+Tomato___Septoria_leaf_spot;bfb5ed4d-3ab7-4b59-88be-d49f685be1c3___Matt.S_CG 0760.JPG;0;14.63;10
+Tomato___Spider_mites Two-spotted_spider_mite;5618d5c6-1428-4c65-a1de-5dc814f6626d___Com.G_SpM_FL 9026.JPG;0;0.4;3
+Tomato___Target_Spot;04877a47-d7e8-461d-b943-00099f3a2a95___Com.G_TgS_FL 0838.JPG;0;3.05;14
+Tomato___Tomato_mosaic_virus;a3bfb1c8-d60a-4894-adf8-297035279f47___PSU_CG 2306.JPG;0;3.52;14
+Tomato___Tomato_Yellow_Leaf_Curl_Virus;089806a4-72a6-4a9d-aed1-5ae29f2bfa2e___YLCV_NREC 2193.JPG;0;7.66;24
+Apple___Apple_scab;b98ecede-7f6f-4e39-a761-4dc37699507b___FREC_Scab 2971.JPG;0;7.13;45
+Apple___Black_rot;2478fee4-ef3a-4638-8641-f5524246f29a___JR_FrgE.S 2951.JPG;0;2.09;8
+Apple___Cedar_apple_rust;743ddf7b-a620-436d-b69b-125044a0d9fc___FREC_C.Rust 0037.JPG;0;5.86;14
+Apple___healthy;2bbd0a49-9a1c-473b-bdf3-51f154db463e___RS_HL 6081.JPG;1;0.0;0
+Blueberry___healthy;2ede1d64-78c5-4d5f-98f1-c486ba32ae67___RS_HL 2482.JPG;1;0.11;1
+Cherry_(including_sour)___healthy;3c96ff43-4d86-4bfd-a450-b4a4ad398c2d___JR_HL 9862.JPG;1;0.0;0
+Cherry_(including_sour)___Powdery_mildew;0b6b9fbc-9c62-4be9-bfc2-ff3126de6458___FREC_Pwd.M 0459.JPG;0;1.77;7
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot;c0240d98-f8f7-4e02-95a3-0723d1f61ca1___RS_GLSp 4383.JPG;0;24.75;56
+Corn_(maize)___healthy;be7c9d7f-2a89-4364-9173-76eecdd3d29e___R.S_HL 8298 copy.jpg;1;0.52;9
+Corn_(maize)___Northern_Leaf_Blight;9f0a304d-0d47-4c7c-b64f-a9fff5c09c42___RS_NLB 3938.JPG;0;25.65;37
+Grape___Black_rot;926fc452-91e5-4683-89bb-0256103e15e1___FAM_B.Rot 0635.JPG;0;12.22;22
+Grape___Esca_(Black_Measles);344cb30a-eda8-45fe-8708-ca8a2fc4eb53___FAM_B.Msls 4170.JPG;0;12.5;31
+Grape___healthy;f20a3d64-bee7-4bb7-a74b-8cfc8c78fd43___Mt.N.V_HL 6200.JPG;1;1.06;2
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot);2911967b-09f2-4dd8-81e6-f9ed31422228___FAM_L.Blight 4974.JPG;0;12.45;26
+Orange___Haunglongbing_(Citrus_greening);34a59579-f979-4d38-a509-8541e5cb2340___CREC_HLB 5630.JPG;0;0.05;1
+Peach___Bacterial_spot;284dc921-9aa8-4e68-9b02-a06ed1a90d50___Rut._Bact.S 0936.JPG;0;4.19;12
+Peach___healthy;202f241b-d4cd-4030-8579-7c4991f67cd5___Rutg._HL 3728.JPG;1;0.0;0
+Pepper,_bell___Bacterial_spot;a9c4f5b6-dd12-492d-bdd3-b2a593916add___JR_B.Spot 8871.JPG;0;4.4;19
+Pepper,_bell___healthy;ac4bb042-f8bc-42cc-91b4-76d4287bdc25___JR_HL 8700.JPG;1;0.0;0
+Potato___Early_blight;4b7b3611-d9b9-40c8-b0f5-d730fcd76679___RS_Early.B 6937.JPG;0;10.88;26
+Potato___healthy;bb328d40-e4e6-4b84-a92a-e7cb3922c19d___RS_HL 1829.JPG;1;0.58;8
+Potato___Late_blight;4337f628-ff14-4603-9120-8639c78cacea___RS_LB 3183.JPG;0;10.44;6
+Raspberry___healthy;f942155e-54d8-4724-a509-92745205d414___Mary_HL 9345.JPG;1;5.85;27
+Soybean___healthy;2d8e914b-afbc-4642-b35e-0018536f5678___RS_HL 4763.JPG;1;0.0;0
+Squash___Powdery_mildew;e6156505-67df-4faf-bfc5-7ba2534780f8___MD_Powd.M 0380.JPG;0;1.68;20
+Strawberry___healthy;e3a17b75-038a-440e-8a05-ec81625091e7___RS_HL 4674.JPG;1;0.35;6

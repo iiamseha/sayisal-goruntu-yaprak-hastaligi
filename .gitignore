@@ -1,0 +1,18 @@
+# Veri seti (yaklasik 2 GB) depoya eklenmez
+PlantVillage-Dataset/
+
+# Rapor dosyalari
+Ara_Rapor_*
+*.docx
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Isletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store

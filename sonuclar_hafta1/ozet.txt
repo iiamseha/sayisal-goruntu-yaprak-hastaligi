@@ -1,0 +1,9 @@
+Test edilen goruntu sayisi : 100
+Sinif sayisi               : 37
+Ortalama IoU               : 0.6628  (std 0.2899)
+Medyan IoU                 : 0.7801
+Minimum IoU                : 0.0406
+IoU >= 0.90 olan oran      : %30.0
+Ortalama Dice              : 0.7531
+Ortalama islem suresi      : 2.78 ms/goruntu
+Hedef (H1: ort. IoU>=0.90) : SAGLANAMADI

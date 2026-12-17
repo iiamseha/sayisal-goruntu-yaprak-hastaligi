@@ -1,0 +1,14 @@
+Elle etiketlenmis goruntu sayisi : 15
+Ortalama Dice (sadece renk)      : 0.4287
+Ortalama Dice (sadece black-hat) : 0.3491
+Ortalama Dice (birlesik yontem)  : 0.5016  (std 0.1676, min 0.1936)
+Ortalama IoU  (birlesik yontem)  : 0.3516
+Hastalik orani ort. mutlak hata  : 7.95 yuzde puan
+Ortalama islem suresi            : 3.21 ms/goruntu
+Sinif bazinda Dice (birlesik):
+  Apple___Cedar_apple_rust         Dice=0.599
+  Grape___Black_rot                Dice=0.448
+  Potato___Early_blight            Dice=0.652
+  Tomato___Early_blight            Dice=0.419
+  Tomato___Septoria_leaf_spot      Dice=0.391
+Hedef (H2: ort. Dice >= 0.75)    : SAGLANAMADI

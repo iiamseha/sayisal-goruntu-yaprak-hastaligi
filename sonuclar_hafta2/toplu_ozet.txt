@@ -1,0 +1,7 @@
+Goruntu: 100 (saglikli 35, hastalikli 65)
+Saglikli yapraklar   : ort. hastalik orani %1.15, medyan %0.21, maks %10.29
+Hastalikli yapraklar : ort. hastalik orani %9.10, medyan %6.70
+  Esik %1: saglikli/hastalikli ayirma dogrulugu %88.0
+  Esik %2: saglikli/hastalikli ayirma dogrulugu %83.0
+  Esik %3: saglikli/hastalikli ayirma dogrulugu %80.0
+  Esik %5: saglikli/hastalikli ayirma dogrulugu %71.0

@@ -1,0 +1,10 @@
+Yontem                     : v2
+Test edilen goruntu sayisi : 100
+Sinif sayisi               : 37
+Ortalama IoU               : 0.9418  (std 0.0928)
+Medyan IoU                 : 0.9665
+Minimum IoU                : 0.2501
+IoU >= 0.90 olan oran      : %89.0
+Ortalama Dice              : 0.9668
+Ortalama islem suresi      : 4.05 ms/goruntu
+Hedef (H1: ort. IoU>=0.90) : SAGLANDI
