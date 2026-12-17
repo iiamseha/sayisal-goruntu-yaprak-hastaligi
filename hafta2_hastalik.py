@@ -108,6 +108,26 @@ def isaretle(bgr, maske, yaprak=None, renk=(0, 0, 255)):
     return o
 
 
+def hata_analizi(bgr, pred, gt, yaprak):
+    """Leke duzeyi basari ve hata kaynaklari (rapordaki Bolum 4 sayilari)."""
+    p, g, y = pred > 0, gt > 0, yaprak > 0
+    ng, lg = cv2.connectedComponents(g.astype(np.uint8))
+    npd, lp = cv2.connectedComponents(p.astype(np.uint8))
+    bulunan = sum(1 for i in range(1, ng) if p[lg == i].any())
+    dogru_tahmin = sum(1 for i in range(1, npd) if g[lp == i].any())
+    gi = (g & y).astype(np.uint8) * 255
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    sari = (hsv[..., 0] >= 20) & (hsv[..., 0] <= 34) & (hsv[..., 1] > 90)
+    fp = p & ~g
+    return {
+        "gt_leke": ng - 1, "bulunan_leke": bulunan,
+        "tahmin_leke": npd - 1, "dogru_tahmin_leke": dogru_tahmin,
+        "gt_yaprak_disi_oran": round(float((g & ~y).sum() / max(1, g.sum())), 4),
+        "dice_yaprak_ici": round(iou_dice(pred, gi)[1], 4),
+        "fp_sari_oran": round(float((fp & sari).sum() / max(1, fp.sum())), 4),
+    }
+
+
 def karsilastir(bgr, pred, gt):
     """Yesil: dogru (TP), kirmizi: fazla (FP), mavi: eksik (FN)."""
     o = bgr.copy()
@@ -201,6 +221,7 @@ def mod_degerlendir(a):
                 sat["oran_hatasi"] = round(abs(r["oran"] - gercek_oran), 2)
                 sat["leke"] = r["leke"]
                 sat["sure_ms"] = round(sure, 2)
+                sat.update(hata_analizi(bgr, r["maske"], gt, yaprak))
                 kayit.append((g.name, bgr, r, gt, dice))
         satirlar.append(sat)
     if not satirlar:
@@ -211,6 +232,8 @@ def mod_degerlendir(a):
         w.writeheader(); w.writerows(satirlar)
 
     def ort(k): return float(np.mean([s[k] for s in satirlar]))
+    def maks(k): return float(np.max([s[k] for s in satirlar]))
+    def top(k): return int(np.sum([s[k] for s in satirlar]))
     siniflar = sorted({s["sinif"] for s in satirlar})
     sinif_satir = "\n".join(
         f"  {c:32s} Dice={np.mean([s['dice_birlesik'] for s in satirlar if s['sinif']==c]):.3f}"
@@ -226,6 +249,13 @@ def mod_degerlendir(a):
         f"Ortalama islem suresi            : {ort('sure_ms'):.2f} ms/goruntu\n"
         f"Sinif bazinda Dice (birlesik):\n{sinif_satir}\n"
         f"Hedef (H2: ort. Dice >= 0.75)    : {'SAGLANDI' if ort('dice_birlesik') >= 0.75 else 'SAGLANAMADI'}\n"
+        f"--- Leke duzeyi ---\n"
+        f"Duyarlilik (bulunan / elle isaretli leke) : %{100*top('bulunan_leke')/max(1,top('gt_leke')):.1f} ({top('bulunan_leke')}/{top('gt_leke')})\n"
+        f"Kesinlik (gercek lekeye denk gelen tahmin): %{100*top('dogru_tahmin_leke')/max(1,top('tahmin_leke')):.1f} ({top('dogru_tahmin_leke')}/{top('tahmin_leke')})\n"
+        f"--- Hata kaynaklari ---\n"
+        f"Elle isaretli alanin yaprak maskesi disinda kalan orani: ort. %{100*ort('gt_yaprak_disi_oran'):.1f}, maks %{100*maks('gt_yaprak_disi_oran'):.1f}\n"
+        f"Dice (yalnizca yaprak maskesi icindeki referansa gore)  : {ort('dice_yaprak_ici'):.4f}\n"
+        f"Yanlis pozitif piksellerin sari (kloroz) tonlu orani   : ort. %{100*ort('fp_sari_oran'):.1f}\n"
     )
     (out / "ozet.txt").write_text(ozet, encoding="utf-8")
     print(ozet)

@@ -25,9 +25,18 @@ gerektirmeyen** klasik bir görüntü işleme sistemi.
 | Hedef | Ölçüt | Sonuç |
 |---|---|---|
 | H1 – Yaprak maskesi (100 test görüntüsü, 37 sınıf) | Ortalama IoU | **0,942** (ilk sürüm: 0,663) |
-| H2 – Hastalıklı bölge (15 elle etiketli görüntü) | Ortalama Dice / leke bulma oranı | 0,502 / %84,8 |
+| H2 – Hastalıklı bölge (15 elle etiketli görüntü) | Ortalama Dice (hedef ≥ 0,75) | 0,502, **hedef sağlanamadı** |
+| H2 – Leke düzeyi | Bulunan elle işaretli leke / doğru tahmin | %84,8 (151/178) / %68,6 (164/239) |
 | H3 – Sağlıklı/hastalıklı ayrımı (ön analiz, 100 görüntü) | Doğruluk (%1 eşik) | %88 |
 | İşlem süresi | CPU | ~3–4 ms / görüntü |
+
+Tüm H2 sayıları `python hafta2_hastalik.py degerlendir` ile üretilir (`sonuclar_hafta2/ozet.txt`).
+
+**H2 hata analizi (neden hedefin altında?)**
+- Elle işaretlenen hastalıklı alanın ortalama %13,2'si (en fazla %63,6) yaprak maskesinin dışında kalıyor: tamamen kurumuş koyu doku arka plana benzediği için maskeye girmiyor. Yalnızca maske içi değerlendirildiğinde Dice 0,543 oluyor.
+- Yanlış pozitif piksellerin ortalama %47,9'u sarı tonlu: yöntem yaygın sararmayı (kloroz) hastalık sayıyor, elle etiketlerde ise yalnızca lekeler işaretli.
+- Lekeler küçük olduğu için birkaç piksellik sınır farkı Dice'ı belirgin biçimde düşürüyor; leke düzeyindeki başarı daha yüksek.
+- Bilinen sınırlamalar: beyaz külleme (powdery mildew) lekeleri yakalanmıyor; parlak yüzeyli sağlıklı yapraklarda yanlış alarm görülebiliyor.
 
 ## Kurulum ve kullanım
 

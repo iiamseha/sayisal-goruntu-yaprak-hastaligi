@@ -4,7 +4,7 @@ Ortalama Dice (sadece black-hat) : 0.3491
 Ortalama Dice (birlesik yontem)  : 0.5016  (std 0.1676, min 0.1936)
 Ortalama IoU  (birlesik yontem)  : 0.3516
 Hastalik orani ort. mutlak hata  : 7.95 yuzde puan
-Ortalama islem suresi            : 3.21 ms/goruntu
+Ortalama islem suresi            : 3.49 ms/goruntu
 Sinif bazinda Dice (birlesik):
   Apple___Cedar_apple_rust         Dice=0.599
   Grape___Black_rot                Dice=0.448
@@ -12,3 +12,10 @@ Sinif bazinda Dice (birlesik):
   Tomato___Early_blight            Dice=0.419
   Tomato___Septoria_leaf_spot      Dice=0.391
 Hedef (H2: ort. Dice >= 0.75)    : SAGLANAMADI
+--- Leke duzeyi ---
+Duyarlilik (bulunan / elle isaretli leke) : %84.8 (151/178)
+Kesinlik (gercek lekeye denk gelen tahmin): %68.6 (164/239)
+--- Hata kaynaklari ---
+Elle isaretli alanin yaprak maskesi disinda kalan orani: ort. %13.2, maks %63.6
+Dice (yalnizca yaprak maskesi icindeki referansa gore)  : 0.5434
+Yanlis pozitif piksellerin sari (kloroz) tonlu orani   : ort. %47.9

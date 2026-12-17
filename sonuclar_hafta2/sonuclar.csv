@@ -1,16 +1,16 @@
-﻿dosya;sinif;gercek_oran;dice_renk;iou_renk;dice_koyu;iou_koyu;dice_birlesik;iou_birlesik;tahmin_oran;oran_hatasi;leke;sure_ms
-Apple___Cedar_apple_rust@0fbdccdc-fb96-475a-92bb-65734592c895___FREC_C.Rust 3619.png;Apple___Cedar_apple_rust;13.83;0.6245;0.454;0.2652;0.1529;0.6118;0.4407;19.27;5.44;14;3.03
-Apple___Cedar_apple_rust@3f9bd33d-ceeb-49fa-8874-d9cc013ca018___FREC_C.Rust 4183.png;Apple___Cedar_apple_rust;10.34;0.5049;0.3377;0.0382;0.0195;0.5156;0.3473;4.29;6.06;15;3.76
-Apple___Cedar_apple_rust@8a2c7dda-c639-47f2-8f10-3bd33d24a08e___FREC_C.Rust 3929.png;Apple___Cedar_apple_rust;7.71;0.6514;0.483;0.1053;0.0556;0.6685;0.5021;4.47;3.25;17;3.09
-Grape___Black_rot@3ff156cc-1dca-4adb-9a14-ea922e0cd9d4___FAM_B.Rot 0745.png;Grape___Black_rot;7.46;0.3914;0.2433;0.3489;0.2113;0.4427;0.2842;3.44;4.02;18;3.4
-Grape___Black_rot@65fb7d1a-293a-4580-ab2b-405a1a9dfe1a___FAM_B.Rot 0733.png;Grape___Black_rot;1.45;0.3182;0.1892;0.3397;0.2046;0.289;0.1689;6.63;5.19;6;2.89
-Grape___Black_rot@6e894a5f-a531-47b6-8aae-cea0471d3442___FAM_B.Rot 3282.png;Grape___Black_rot;3.59;0.5681;0.3967;0.497;0.3307;0.6122;0.4412;2.99;0.59;13;3.68
-Potato___Early_blight@1d038d64-7f3c-4b4d-9b3d-7736f97b59a0___RS_Early.B 7994.png;Potato___Early_blight;9.9;0.7313;0.5764;0.5184;0.3499;0.7685;0.6241;9.0;0.9;16;3.12
-Potato___Early_blight@b7157976-61c2-4366-87c5-e3de23aa7c10___RS_Early.B 7227.png;Potato___Early_blight;38.66;0.0;0.0;0.438;0.2804;0.4375;0.28;13.69;24.97;22;3.09
-Potato___Early_blight@c5a12e34-99ea-443e-a67e-3f2651508773___RS_Early.B 7647.png;Potato___Early_blight;23.25;0.7543;0.6055;0.5311;0.3616;0.7486;0.5982;23.84;0.59;24;3.3
-Tomato___Early_blight@8c9b351b-520c-46f9-960f-8850386e54ab___RS_Erly.B 7677.png;Tomato___Early_blight;1.6;0.5668;0.3954;0.3488;0.2112;0.4263;0.2709;3.76;2.16;6;3.19
-Tomato___Early_blight@c1291fe6-06c2-477e-b30f-dca9a9a80079___RS_Erly.B 8371.png;Tomato___Early_blight;19.62;0.1714;0.0938;0.2188;0.1229;0.1936;0.1072;26.22;6.6;4;3.0
-Tomato___Early_blight@eb807a4d-9d14-49a0-af1f-1e26b093edff___RS_Erly.B 7409.png;Tomato___Early_blight;1.18;0.4245;0.2695;0.6742;0.5085;0.6364;0.4667;1.07;0.1;5;3.25
-Tomato___Septoria_leaf_spot@1dba882a-8d8b-4f5e-a6d4-18f6c58534b3___Matt.S_CG 6782.png;Tomato___Septoria_leaf_spot;67.59;0.0;0.0;0.3032;0.1787;0.3037;0.179;17.13;50.46;33;2.75
-Tomato___Septoria_leaf_spot@83e998a6-37f5-47f1-9da5-165c3a4c19fd___Matt.S_CG 6137.png;Tomato___Septoria_leaf_spot;8.35;0.5489;0.3782;0.284;0.1655;0.5268;0.3576;12.32;3.97;20;3.39
-Tomato___Septoria_leaf_spot@b520d4fe-79ec-47a3-814c-bc1c5b74efb3___Keller.St_CG 1922.png;Tomato___Septoria_leaf_spot;13.09;0.1744;0.0955;0.3261;0.1948;0.3424;0.2066;8.1;4.99;26;3.16
+﻿dosya;sinif;gercek_oran;dice_renk;iou_renk;dice_koyu;iou_koyu;dice_birlesik;iou_birlesik;tahmin_oran;oran_hatasi;leke;sure_ms;gt_leke;bulunan_leke;tahmin_leke;dogru_tahmin_leke;gt_yaprak_disi_oran;dice_yaprak_ici;fp_sari_oran
+Apple___Cedar_apple_rust@0fbdccdc-fb96-475a-92bb-65734592c895___FREC_C.Rust 3619.png;Apple___Cedar_apple_rust;13.83;0.6245;0.454;0.2652;0.1529;0.6118;0.4407;19.27;5.44;14;3.51;15;15;14;12;0.0245;0.6181;0.6456
+Apple___Cedar_apple_rust@3f9bd33d-ceeb-49fa-8874-d9cc013ca018___FREC_C.Rust 4183.png;Apple___Cedar_apple_rust;10.34;0.5049;0.3377;0.0382;0.0195;0.5156;0.3473;4.29;6.06;15;3.76;15;11;15;14;0.0289;0.5264;0.7876
+Apple___Cedar_apple_rust@8a2c7dda-c639-47f2-8f10-3bd33d24a08e___FREC_C.Rust 3929.png;Apple___Cedar_apple_rust;7.71;0.6514;0.483;0.1053;0.0556;0.6685;0.5021;4.47;3.25;17;3.46;19;18;17;17;0.0;0.6685;0.5652
+Grape___Black_rot@3ff156cc-1dca-4adb-9a14-ea922e0cd9d4___FAM_B.Rot 0745.png;Grape___Black_rot;7.46;0.3914;0.2433;0.3489;0.2113;0.4427;0.2842;3.44;4.02;18;3.03;18;13;18;13;0.2138;0.5185;0.5242
+Grape___Black_rot@65fb7d1a-293a-4580-ab2b-405a1a9dfe1a___FAM_B.Rot 0733.png;Grape___Black_rot;1.45;0.3182;0.1892;0.3397;0.2046;0.289;0.1689;6.63;5.19;6;3.03;1;1;6;1;0.0;0.289;0.1301
+Grape___Black_rot@6e894a5f-a531-47b6-8aae-cea0471d3442___FAM_B.Rot 3282.png;Grape___Black_rot;3.59;0.5681;0.3967;0.497;0.3307;0.6122;0.4412;2.99;0.59;13;4.33;8;8;13;8;0.0;0.6122;0.0368
+Potato___Early_blight@1d038d64-7f3c-4b4d-9b3d-7736f97b59a0___RS_Early.B 7994.png;Potato___Early_blight;9.9;0.7313;0.5764;0.5184;0.3499;0.7685;0.6241;9.0;0.9;16;3.33;10;10;16;10;0.0352;0.783;0.1802
+Potato___Early_blight@b7157976-61c2-4366-87c5-e3de23aa7c10___RS_Early.B 7227.png;Potato___Early_blight;38.66;0.0;0.0;0.438;0.2804;0.4375;0.28;13.69;24.97;22;3.24;12;10;22;15;0.3766;0.606;0.8107
+Potato___Early_blight@c5a12e34-99ea-443e-a67e-3f2651508773___RS_Early.B 7647.png;Potato___Early_blight;23.25;0.7543;0.6055;0.5311;0.3616;0.7486;0.5982;23.84;0.59;24;3.97;14;13;24;11;0.0772;0.7783;0.2906
+Tomato___Early_blight@8c9b351b-520c-46f9-960f-8850386e54ab___RS_Erly.B 7677.png;Tomato___Early_blight;1.6;0.5668;0.3954;0.3488;0.2112;0.4263;0.2709;3.76;2.16;6;3.3;1;1;6;1;0.0;0.4263;0.2235
+Tomato___Early_blight@c1291fe6-06c2-477e-b30f-dca9a9a80079___RS_Erly.B 8371.png;Tomato___Early_blight;19.62;0.1714;0.0938;0.2188;0.1229;0.1936;0.1072;26.22;6.6;4;3.9;5;4;4;2;0.6362;0.2661;0.9864
+Tomato___Early_blight@eb807a4d-9d14-49a0-af1f-1e26b093edff___RS_Erly.B 7409.png;Tomato___Early_blight;1.18;0.4245;0.2695;0.6742;0.5085;0.6364;0.4667;1.07;0.1;5;3.52;2;2;5;2;0.0;0.6364;0.0659
+Tomato___Septoria_leaf_spot@1dba882a-8d8b-4f5e-a6d4-18f6c58534b3___Matt.S_CG 6782.png;Tomato___Septoria_leaf_spot;67.59;0.0;0.0;0.3032;0.1787;0.3037;0.179;17.13;50.46;33;2.97;13;13;33;26;0.5571;0.5467;0.9158
+Tomato___Septoria_leaf_spot@83e998a6-37f5-47f1-9da5-165c3a4c19fd___Matt.S_CG 6137.png;Tomato___Septoria_leaf_spot;8.35;0.5489;0.3782;0.284;0.1655;0.5268;0.3576;12.32;3.97;20;3.8;25;17;20;15;0.024;0.532;0.3404
+Tomato___Septoria_leaf_spot@b520d4fe-79ec-47a3-814c-bc1c5b74efb3___Keller.St_CG 1922.png;Tomato___Septoria_leaf_spot;13.09;0.1744;0.0955;0.3261;0.1948;0.3424;0.2066;8.1;4.99;26;3.26;20;15;26;17;0.0058;0.3437;0.6795
