@@ -1,7 +1,8 @@
 """
 Elle hastalik maskesi etiketleme araci (H2 referans maskeleri).
 
-Kullanim:  python etiketle.py
+Kullanim:  python etiketle.py                          (etiketleme/ klasoru)
+           python etiketle.py --klasor etiketleme_test  (final test kumesi)
 
 Kontroller:
   Sol tus basili + surukle : hastalikli bolgeyi boya (kirmizi)
@@ -16,6 +17,7 @@ Ipucu: Yapraktaki tum kahverengi, sari, siyah lekeleri ve kurumus dokulari boyay
 Saglikli yesil doku, damarlar, golge ve arka plan boyanmaz.
 Daha once kaydedilen maske varsa yuklenir, kaldiginiz yerden devam edersiniz.
 """
+import argparse
 from pathlib import Path
 
 import cv2
@@ -45,6 +47,11 @@ class Durum:
 
 
 def main():
+    global GDIR, MDIR
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--klasor", default="etiketleme")
+    k = Path(ap.parse_args().klasor)
+    GDIR, MDIR = k / "goruntuler", k / "maskeler"
     dosyalar = sorted(GDIR.glob("*.png"))
     if not dosyalar:
         raise SystemExit("Goruntu yok. Once: python hafta2_hastalik.py secim")
@@ -124,7 +131,7 @@ def main():
     bitmis = len(list(MDIR.glob("*_maske.png")))
     print(f"Etiketlenen: {bitmis}/{len(dosyalar)}")
     if bitmis >= len(dosyalar):
-        print("Hepsi tamam! Simdi: python hafta2_hastalik.py degerlendir")
+        print("Hepsi tamam!")
 
 
 if __name__ == "__main__":

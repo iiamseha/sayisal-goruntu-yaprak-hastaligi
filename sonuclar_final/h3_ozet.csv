@@ -1,0 +1,4 @@
+﻿yontem;gel_n;test_n;test_saglikli;test_hastalikli;esik;dogruluk;kesinlik;duyarlilik;f1;ozgulluk;auc;tp;tn;fp;fn
+B1 HSV ton esigi;100;400;127;273;1.216;0.8;0.8697;0.8315;0.8502;0.7323;0.861;227;93;34;46
+v2 (2. ara rapor);100;400;127;273;1.06;0.815;0.8541;0.8791;0.8664;0.6772;0.8863;240;86;41;33
+v3 (onerilen);100;400;127;273;1.195;0.8;0.8316;0.8864;0.8582;0.6142;0.8542;242;78;49;31

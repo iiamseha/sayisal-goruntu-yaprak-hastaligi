@@ -1,0 +1,11 @@
+﻿kume;adim;dice_ort;leke_f1;oran_mae_yp
+gelistirme;v2 (baslangic);0.5017;0.7577;7.95
+gelistirme;+ yonlu histerezis;0.5447;0.7478;5.99
+gelistirme;+ leke ici doldurma;0.5465;0.7478;5.91
+gelistirme;+ kloroz ayrimi;0.5586;0.7535;5.13
+gelistirme;+ kurumus doku (v3);0.5836;0.7453;4.16
+test;v2 (baslangic);0.5247;0.6758;5.4
+test;+ yonlu histerezis;0.5441;0.6707;4.88
+test;+ leke ici doldurma;0.5446;0.6707;4.86
+test;+ kloroz ayrimi;0.5502;0.6758;4.69
+test;+ kurumus doku (v3);0.5367;0.673;4.85

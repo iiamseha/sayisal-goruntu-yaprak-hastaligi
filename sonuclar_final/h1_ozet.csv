@@ -1,0 +1,4 @@
+﻿yontem;n;iou_ort;iou_std;iou_medyan;iou_090_orani;dice_ort;sure_ms
+v1 (HSV-S + Otsu);100;0.6628;0.2899;0.7801;0.3;0.7531;2.06
+v2 (a*b* farki + Otsu);100;0.9418;0.0928;0.9665;0.89;0.9668;3.35
+v3 (v2 + yonlu histerezis);100;0.9425;0.0909;0.9647;0.91;0.9673;6.02
