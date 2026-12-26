@@ -2,41 +2,54 @@
 
 **MYAZ351 – Sayısal Görüntü İşleme dönem projesi** · Safa Aslan
 
-Renk uzayı dönüşümleri, Otsu eşikleme ve morfolojik işlemlerle tek bir yaprak fotoğrafından
-hastalıklı bölgeleri bulan ve hastalık şiddetini yüzde olarak hesaplayan, **eğitim verisi ve GPU
-gerektirmeyen** klasik bir görüntü işleme sistemi.
+Tek bir yaprak fotoğrafından yaprağı arka plandan ayıran, hastalıklı bölgeleri bulan ve hastalık
+şiddetini yüzde olarak hesaplayan klasik bir görüntü işleme yöntemi. **Eğitim verisi ve GPU
+gerektirmez**; görüntü başına yaklaşık 12 ms'de çalışır.
 
-## Yöntem
+## Yöntem (v3, `final_yontem.py`)
 
-**1. Yaprak maskesi (`hafta1_yaprak_maskesi.py`)**
-- Gauss filtresi + L kanalında CLAHE
-- Arka plan rengi görüntü kenarlarının medyanından tahmin edilir
-- L\*a\*b\* uzayında arka plana **a\*b\* (renk tonu) uzaklığı** + Otsu eşikleme. Parlaklık kullanılmadığı için gölgeden etkilenmez.
-- Morfolojik kapama/açma, en büyük bağlantılı bileşen, delik doldurma
+1. **Ön işleme:** 5×5 Gauss filtresi, L kanalında CLAHE.
+2. **Yaprak maskesi:** Arka plan rengi kenar piksellerinin medyanından alınır. L\*a\*b\* uzayında arka plana
+   **a\*b\* (renk tonu) uzaklığı** + Otsu ile çekirdek yaprak bulunur. **Yönlü histerezis**, düşük eşiği geçen ve
+   kahverengi/sarı yöne kaymış bölgeleri ekler (kurumuş doku girer, gölge girmez). Ardından morfolojik
+   temizleme uygulanır.
+3. **Hastalıklı bölge:** Yaprağın kendi sağlıklı rengine göre **yönlü renk kayması**
+   `max(0, Δa* + 0.5·Δb*)` + Otsu kullanılır (parlama ve yansıma elenir). Küçük koyu lekeler L kanalında
+   **morfolojik black-hat** ile bulunur.
+4. **Kloroz** (yaygın sararma) lekeden ayrılarak ayrı ölçülür. Kurumuş doku lezyon sayılır ve lekelerin içi
+   doldurulur.
+5. **Çıktılar:** lezyon %, kloroz %, leke sayısı, şiddet düzeyi (hafif < %5 ≤ orta < %25 ≤ şiddetli),
+   sağlıklı/hastalıklı kararı.
 
-**2. Hastalıklı bölge (`hafta2_hastalik.py`)**
-- Yaprağın kendi sağlıklı rengi: en yeşil %40 pikselin a\*, b\* medyanı
-- **Yönlü renk kayması** `d = Δa* + 0.5·Δb*` + Otsu: kahverengi/sarı lekeler bulunur, parlama ve yansımalar elenir
-- Küçük koyu lekeler: L kanalında **morfolojik black-hat** (15×15)
-- Morfolojik temizleme, bağlantılı bileşen analizi, leke sayısı ve hastalık oranı (%)
+Temel yöntemler: **B1** HSV ton eşiği (yeşil piksel maskeleme), **B2** K-means (k = 3, L\*a\*b\*).
 
-## Sonuçlar
+## Sonuçlar (final)
 
-| Hedef | Ölçüt | Sonuç |
+Parametreler yalnızca geliştirme görüntülerinde ayarlandı; test kümeleri bir kez ölçüldü.
+
+| Hedef | Ölçüt | Sonuç | Durum |
+|---|---|---|---|
+| H1 – Yaprak maskesi | Ort. IoU ≥ 0,90 | **0,943** (100 test), **0,939** (54.305 görüntünün tamamı) | ✅ |
+| H2 – Hastalıklı bölge | Ort. Dice ≥ 0,75 (15 yeni test görüntüsü) | 0,537 (B1: 0,527; B2: 0,172; v2: 0,525) | ❌ |
+| H3 – Şiddet | Ortalama mutlak hata ≤ 5 yüzde puanı | **4,85** (B1: 7,81; v2: 5,40) | ✅ |
+| H3 – Sağlıklı/hastalıklı | Doğruluk ≥ %85 (400 test) | Tek eşik %80,0 · rastgele orman (özellikler) **%86,0** | Kısmen |
+| H4 – Prototip | < 1 sn/görüntü | ~12 ms, `demo.py` | ✅ |
+
+**Öğrenilen karar katmanı** (`h3_ogrenme.py`; tabakalı 5 × %70/%30 bölme, ortalama ± std):
+
+| Karar | Doğruluk (tümü) | Doğruluk (her iki sınıfı olan 9 tür) |
 |---|---|---|
-| H1 – Yaprak maskesi (100 test görüntüsü, 37 sınıf) | Ortalama IoU | **0,942** (ilk sürüm: 0,663) |
-| H2 – Hastalıklı bölge (15 elle etiketli görüntü) | Ortalama Dice (hedef ≥ 0,75) | 0,502, **hedef sağlanamadı** |
-| H2 – Leke düzeyi | Bulunan elle işaretli leke / doğru tahmin | %84,8 (151/178) / %68,6 (164/239) |
-| H3 – Sağlıklı/hastalıklı ayrımı (ön analiz, 100 görüntü) | Doğruluk (%1 eşik) | %88 |
-| İşlem süresi | CPU | ~3–4 ms / görüntü |
+| Yalnızca bitki türü (görüntü bilgisi yok) | %86,2 | %81,2 |
+| Tek eşik (v3 lezyon oranı) | %78,6 ± 0,2 | %84,7 ± 0,3 |
+| Rastgele orman (görüntü özellikleri) | %86,0 ± 0,4 | %89,8 ± 0,4 |
+| Rastgele orman (özellik + tür) | %96,7 ± 0,1 | %95,5 ± 0,1 |
 
-Tüm H2 sayıları `python hafta2_hastalik.py degerlendir` ile üretilir (`sonuclar_hafta2/ozet.txt`).
+PlantVillage'da bazı türlerin tek bir sınıfı olduğu için tür bilgisi etiketi kısmen ele verir. Bu yüzden adil
+karşılaştırma 9 karma türde yapılmıştır.
 
-**H2 hata analizi (neden hedefin altında?)**
-- Elle işaretlenen hastalıklı alanın ortalama %13,2'si (en fazla %63,6) yaprak maskesinin dışında kalıyor: tamamen kurumuş koyu doku arka plana benzediği için maskeye girmiyor. Yalnızca maske içi değerlendirildiğinde Dice 0,543 oluyor.
-- Yanlış pozitif piksellerin ortalama %47,9'u sarı tonlu: yöntem yaygın sararmayı (kloroz) hastalık sayıyor, elle etiketlerde ise yalnızca lekeler işaretli.
-- Lekeler küçük olduğu için birkaç piksellik sınır farkı Dice'ı belirgin biçimde düşürüyor; leke düzeyindeki başarı daha yüksek.
-- Bilinen sınırlamalar: beyaz külleme (powdery mildew) lekeleri yakalanmıyor; parlak yüzeyli sağlıklı yapraklarda yanlış alarm görülebiliyor.
+**Bilinen sınırlılıklar:** Leke oluşturmayan hastalıklar (külleme, turunçgil yeşillenmesi, viral mozaik)
+lezyon oranıyla yakalanamaz. Parlak yüzeyli sağlıklı yapraklarda (yaban mersini, elma) yanlış alarm olur.
+PlantVillage referans maskelerinin bir kısmı hatalıdır. Görüntüler kontrollü düz zeminde çekilmiştir.
 
 ## Kurulum ve kullanım
 
@@ -47,29 +60,31 @@ pip install -r gereksinimler.txt
 git clone --depth 1 --filter=blob:none --sparse https://github.com/spMohanty/PlantVillage-Dataset
 cd PlantVillage-Dataset && git sparse-checkout set raw/color raw/segmented && cd ..
 
-# H1: yaprak maskesi değerlendirmesi
-python hafta1_yaprak_maskesi.py --color PlantVillage-Dataset/raw/color --segmented PlantVillage-Dataset/raw/segmented --n 100 --yontem v2
+# Tek görüntü veya klasör analizi
+python demo.py yaprak.jpg
 
-# H2: hastalıklı bölge
-python hafta2_hastalik.py kontrol       # sınıf bazında eşleşen görüntü sayıları
-python hafta2_hastalik.py secim         # elle etiketlenecek 15 görüntüyü seçer
-python etiketle.py                      # elle maske boyama aracı
-python hafta2_hastalik.py degerlendir   # Dice / IoU / şiddet hatası
-python hafta2_hastalik.py toplu         # 100 test görüntüsünde hastalık oranları
+# Final deneyleri (H1, H2, H3; --tum: veri kümesinin tamamı)
+python final_degerlendirme.py hepsi --tum
+python h3_ogrenme.py
+
+# Elle etiketleme aracı
+python etiketle.py --klasor etiketleme_test
 ```
 
-## Klasörler
+## Dosyalar
 
-| Klasör / dosya | İçerik |
+| Dosya / klasör | İçerik |
 |---|---|
-| `hafta1_yaprak_maskesi.py` | Ön işleme, yaprak maskesi (v1 ve v2), IoU değerlendirmesi |
-| `hafta2_hastalik.py` | Hastalıklı bölge segmentasyonu ve değerlendirme |
-| `etiketle.py` | Referans maskeleri elle hazırlamak için OpenCV boyama aracı |
-| `etiketleme/` | 15 görüntü ve elle hazırlanmış referans hastalık maskeleri |
-| `sonuclar_hafta1/`, `sonuclar_hafta1_v2/`, `sonuclar_hafta2/` | Özetler, CSV tabloları ve şekiller |
+| `final_yontem.py` | Önerilen yöntem (v3) ve temel yöntemler (B1, B2) |
+| `final_degerlendirme.py` | Final deneyleri: H1, H2 (ablasyon dahil), H3 |
+| `h3_ogrenme.py` | Öğrenilen karar katmanı (ek deney) |
+| `demo.py` | Tek görüntü / klasör analizi ve görsel çıktı |
+| `etiketle.py` | Referans hastalık maskesi boyama aracı |
+| `hafta1_yaprak_maskesi.py`, `hafta2_hastalik.py` | Ara rapor sürümleri (v1, v2) |
+| `etiketleme/` (geliştirme), `etiketleme_test/` (test) | 30 elle hazırlanmış referans maske |
+| `sonuclar_final/` | Tüm final tabloları (CSV) ve şekiller |
 
 ## Veri seti
 
 D. P. Hughes ve M. Salathé, “An open access repository of images on plant health to enable the
-development of mobile disease diagnostics,” arXiv:1511.08060, 2015.
-Veri seti bu depoya dahil değildir.
+development of mobile disease diagnostics,” arXiv:1511.08060, 2015. Veri seti bu depoya dahil değildir.

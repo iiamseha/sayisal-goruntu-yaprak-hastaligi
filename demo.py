@@ -20,7 +20,7 @@ import numpy as np
 from hafta1_yaprak_maskesi import oku
 from final_yontem import hastalik_v3
 
-KARAR_ESIGI = 1.0   # final_degerlendirme.py h3 ile gelistirme kumesinde secilen esik (%)
+KARAR_ESIGI = 1.195   # final_degerlendirme.py h3: gelistirme kumesinde (H1 listesi, 100 goruntu) secilen esik (%)
 
 
 def analiz(yol, esik=KARAR_ESIGI):
