@@ -4,7 +4,7 @@
 
 Tek bir yaprak fotoğrafından yaprağı arka plandan ayıran, hastalıklı bölgeleri bulan ve hastalık
 şiddetini yüzde olarak hesaplayan klasik bir görüntü işleme yöntemi. **Eğitim verisi ve GPU
-gerektirmez**; görüntü başına yaklaşık 12 ms'de çalışır.
+gerektirmez** (segmentasyon ve tek eşikli karar); görüntü başına yaklaşık 12 ms'de çalışır. Yalnızca isteğe bağlı karar katmanı (`h3_ogrenme.py`) etiketli veriyle eğitilir.
 
 ## Yöntem (v3, `final_yontem.py`)
 
@@ -25,14 +25,14 @@ Temel yöntemler: **B1** HSV ton eşiği (yeşil piksel maskeleme), **B2** K-mea
 
 ## Sonuçlar (final)
 
-Parametreler yalnızca geliştirme görüntülerinde ayarlandı; test kümeleri bir kez ölçüldü.
+Parametreler yalnızca geliştirme görüntülerinde ayarlandı. H2'nin 15 test görüntüsü, H3'ün 400 test görüntüsü ve tüm veri ölçümleri yöntem dondurulduktan sonra bir kez yapıldı. H1'in 100 görüntülük testi sürüm karşılaştırmalarında tekrar kullanıldığı için H1'de asıl kanıt tüm verideki 0,939'dur.
 
 | Hedef | Ölçüt | Sonuç | Durum |
 |---|---|---|---|
-| H1 – Yaprak maskesi | Ort. IoU ≥ 0,90 | **0,943** (100 test), **0,939** (54.305 görüntünün tamamı) | ✅ |
+| H1 – Yaprak maskesi | Ort. IoU ≥ 0,90 | **0,939** (54.305 görüntünün tamamı); 0,943 (100 görüntü) | ✅ |
 | H2 – Hastalıklı bölge | Ort. Dice ≥ 0,75 (15 yeni test görüntüsü) | 0,537 (B1: 0,527; B2: 0,172; v2: 0,525) | ❌ |
 | H3 – Şiddet | Ortalama mutlak hata ≤ 5 yüzde puanı | **4,85** (B1: 7,81; v2: 5,40) | ✅ |
-| H3 – Sağlıklı/hastalıklı | Doğruluk ≥ %85 (400 test) | Tek eşik %80,0 · rastgele orman (özellikler) **%86,0** | Kısmen |
+| H3 – Sağlıklı/hastalıklı | Doğruluk ≥ %85 | Tek eşik %80,0 (400 test) · rastgele orman %89,8 (9 karma tür, %30 test bölmeleri) | Kısmen |
 | H4 – Prototip | < 1 sn/görüntü | ~12 ms, `demo.py` | ✅ |
 
 **Öğrenilen karar katmanı** (`h3_ogrenme.py`; tabakalı 5 × %70/%30 bölme, ortalama ± std):
@@ -44,8 +44,11 @@ Parametreler yalnızca geliştirme görüntülerinde ayarlandı; test kümeleri 
 | Rastgele orman (görüntü özellikleri) | %86,0 ± 0,4 | %89,8 ± 0,4 |
 | Rastgele orman (özellik + tür) | %96,7 ± 0,1 | %95,5 ± 0,1 |
 
-PlantVillage'da bazı türlerin tek bir sınıfı olduğu için tür bilgisi etiketi kısmen ele verir. Bu yüzden adil
-karşılaştırma 9 karma türde yapılmıştır.
+Bu sonuçlar 400 görüntülük testten değil, tüm verinin %30'luk test bölmelerinden gelir. PlantVillage'da bazı
+türlerin tek bir sınıfı olduğu için tür bilgisi etiketi kısmen ele verir: görüntüye hiç bakmayan tahmin tüm
+veride %86,2 verir. Bu yüzden asıl kanıt 9 karma türdeki karşılaştırmadır (yalnızca tür %81,2 → görüntü
+özellikleri %89,8). En iyi modelde bile sağlıklı domateslerin yalnızca %44,7'si doğru tanınır. Aynı yaprağın
+birden fazla fotoğrafı farklı bölmelere düşmüş olabileceğinden öğrenilen modellerin sonuçları iyimser olabilir.
 
 **Bilinen sınırlılıklar:** Leke oluşturmayan hastalıklar (külleme, turunçgil yeşillenmesi, viral mozaik)
 lezyon oranıyla yakalanamaz. Parlak yüzeyli sağlıklı yapraklarda (yaban mersini, elma) yanlış alarm olur.
